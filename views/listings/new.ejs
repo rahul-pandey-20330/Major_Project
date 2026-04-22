@@ -1,0 +1,122 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+.page {
+  max-width: 1000px;
+  margin: 50px auto;
+  display: flex;
+  gap: 30px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.left {
+  width: 40%;
+}
+
+.left img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  height: 300px;
+}
+
+.right {
+  width: 60%;
+}
+
+h3 {
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #007bff;
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+</style>
+
+<div class="page">
+
+  <!-- LEFT IMAGE PREVIEW -->
+  <!-- <div class="left">
+    <img id="preview" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600" />
+  </div> -->
+
+  <!-- RIGHT FORM -->
+  <div class="right">
+    <h3>Create New Listing</h3>
+
+    <form method="POST" action="/listings">
+
+      <div class="input-group">
+        <input name="listing[title]" placeholder="Enter title" required />
+      </div>
+
+      <div class="input-group">
+        <textarea name="listing[description]" placeholder="Enter description"></textarea>
+      </div>
+
+      <div class="input-group">
+        <input id="imageInput" name="listing[image]" placeholder="Enter image URL" />
+      </div>
+
+      <div class="input-group">
+        <input name="listing[price]" placeholder="Enter price" type="number" />
+      </div>
+
+      <div class="input-group">
+        <input name="listing[country]" placeholder="Enter country" />
+      </div>
+
+      <div class="input-group">
+        <input name="listing[location]" placeholder="Enter location" />
+      </div>
+
+      <button>Add Listing</button>
+    </form>
+  </div>
+
+</div>
+
+<script>
+const input = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+input.addEventListener("input", () => {
+  if (input.value) {
+    preview.src = input.value;
+  }
+});
+</script>

@@ -1,0 +1,133 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  body {
+    background: #f6f8fb;
+  }
+
+  .details-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  /* IMAGE */
+  .image-box {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+  }
+
+  .image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* CONTENT */
+  .content {
+    padding: 25px;
+  }
+
+  .title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .price {
+    font-size: 20px;
+    color: #007bff;
+    margin-bottom: 15px;
+  }
+
+  .desc {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .location {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+  }
+
+  /* BUTTONS */
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .edit-btn {
+    background: #007bff;
+    color: white;
+  }
+
+  .edit-btn:hover {
+    background: #0056b3;
+  }
+
+  .delete-btn {
+    background: #dc3545;
+    color: white;
+  }
+
+  .delete-btn:hover {
+    background: #a71d2a;
+  }
+</style>
+
+<div class="details-container">
+
+  <!-- IMAGE -->
+  <div class="image-box">
+    <img src="<%= listing.image %>" alt="Listing Image">
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="title"><%= listing.title %></div>
+
+    <div class="price">
+      ₹ <%= listing.price.toLocaleString("en-IN") %>
+    </div>
+
+    <div class="desc">
+      <%= listing.description %>
+    </div>
+
+    <div class="location">
+      📍 <%= listing.location %>, <%= listing.country %>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+      <a href="/listings/<%= listing._id %>/edit" class="btn edit-btn">
+        Edit
+      </a>
+
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+        <button class="btn delete-btn">
+          Delete
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,197 @@
+
+<style>
+  body {
+    background: #f5f7fa;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  nav img {
+    height: 40px;
+  }
+
+  nav a, nav button {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  nav button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+  }
+
+  nav button:hover {
+    background: #0056b3;
+  }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 80px;
+  }
+
+  .hero-left img {
+    width: 500px;
+    height: 35rem;
+    border-radius: 2rem;
+  }
+
+  .hero-right {
+    max-width: 450px;
+  }
+
+  .hero-right h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #222;
+  }
+
+  .hero-right p {
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  .hero-right a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .hero-right button {
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .hero-right button:hover {
+    background: #0056b3;
+  }
+
+  /* POPUP */
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .popup.active {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .popup button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #user {
+    background: #28a745;
+    color: white;
+  }
+
+  #admin {
+    background: #6f42c1;
+    color: white;
+  }
+
+  #cancel {
+    background: #dc3545;
+    color: white;
+  }
+</style>
+
+<!-- NAVBAR -->
+<nav>
+  <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="logo">
+
+  <div>
+    <a href="listings/about">About</a>
+    <a href="#">FAQ</a>
+    
+    <a href="/Home">Home</a>
+    <a href="/login">Login</a>
+    <button id="signupBtn">Sign Up</button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+  <!-- LEFT IMAGE -->
+  <div class="hero-left">
+    <img src="https://www.nobroker.in/blog/wp-content/uploads/2024/03/best-home-search-apps.jpg" alt="rent image">
+  </div>
+
+  <!-- RIGHT TEXT -->
+  <div class="hero-right">
+    <h1>Find Your Perfect Stay with Rent Rout</h1>
+    <p>
+      Discover affordable rentals, connect with owners, and manage your stays easily.
+    </p>
+
+    <p>
+      Register as a <a href="#">User</a> or <a href="#">Owner</a>
+    </p>
+
+    <button id="startBtn">Start Now</button>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <h2>Select Account Type</h2>
+
+  <button id="user" onclick="window.location.href='/signup'">
+    Continue as User
+  </button>
+
+  <button id="admin" onclick="window.location.href='/signup'">
+    Continue as Owner
+  </button>
+
+  <button id="cancel">Cancel</button>
+</div>
+
+<script>
+  const popup = document.getElementById("popup");
+  const startBtn = document.getElementById("startBtn");
+  const signupBtn = document.getElementById("signupBtn");
+  const cancel = document.getElementById("cancel");
+
+  startBtn.onclick = () => popup.classList.add("active");
+  signupBtn.onclick = () => popup.classList.add("active");
+  cancel.onclick = () => popup.classList.remove("active");
+</script>
